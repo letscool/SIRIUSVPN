@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заявки на Сириус ВПН</title>
+<meta name="description" content="Сириус ВПН — для участников медиасмены РЦ «Сириус.Приморье». Оставь заявку.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23ff8a3d' d='M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07182b; --bg2:#0d2742; --line:#1d4468; --txt:#eaf6ff; --mute:#9db8d0;
+  --sun:#ff8a3d; --cyan:#5ce1e6; --paper:#f7f1e6; --ink:#0a1c2e;
+  --disp:"Unbounded","Arial Black",sans-serif; --body:"Manrope","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--txt); font:400 18px/1.6 var(--body); overflow-x:hidden;
+  background-image:radial-gradient(900px 500px at 85% -5%, rgba(92,225,230,.16), transparent 60%),radial-gradient(700px 500px at -10% 40%, rgba(255,138,61,.10), transparent 60%)}
+.wrap{width:min(1080px,100% - 32px); margin:0 auto}
+header{display:flex; justify-content:space-between; align-items:center; padding:22px 0; gap:16px}
+.logo{font:700 15px var(--disp); letter-spacing:.04em; text-decoration:none; color:var(--txt); display:flex; align-items:center; gap:10px}
+.logo svg{width:22px; height:22px; fill:var(--sun)}
+.tag{font:600 13px var(--body); color:var(--cyan); border:1.5px solid var(--cyan); padding:6px 12px; border-radius:99px}
+
+.hero{display:grid; grid-template-columns:1.3fr 1fr; gap:40px; align-items:center; padding:48px 0 72px}
+.hero h1{font:900 clamp(34px,6.4vw,76px)/1.02 var(--disp); margin:0 0 24px; letter-spacing:-.02em}
+.hero h1 em{font-style:normal; color:var(--sun); display:block}
+.hero p{max-width:40ch; color:var(--mute); font-size:20px; margin:0 0 30px}
+.hero p b{color:var(--txt); font-weight:700}
+.btn{display:inline-block; cursor:pointer; text-decoration:none; font:700 15px var(--disp); background:var(--sun); color:var(--ink);
+  border:0; border-radius:14px; padding:18px 26px; box-shadow:0 8px 0 #b3531a; transition:transform .1s, box-shadow .1s}
+.btn:hover{transform:translateY(4px); box-shadow:0 4px 0 #b3531a}
+.btn:active{transform:translateY(8px); box-shadow:0 0 0 #b3531a}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan); outline-offset:3px}
+.star{justify-self:center; width:min(340px,70vw); aspect-ratio:1; position:relative; display:grid; place-items:center}
+.star::before{content:""; position:absolute; inset:-10%; border-radius:50%; background:radial-gradient(circle, rgba(255,138,61,.35), transparent 65%); animation:pulse 4s ease-in-out infinite}
+.star svg{width:100%; position:relative; filter:drop-shadow(0 0 24px rgba(255,138,61,.7))}
+.star path{fill:url(#g)}
+@keyframes pulse{50%{transform:scale(1.12); opacity:.7}}
+
+h2{font:700 clamp(22px,3.4vw,34px)/1.2 var(--disp); margin:0 0 28px}
+h2 small{display:block; font:600 14px var(--body); color:var(--cyan); letter-spacing:.14em; text-transform:uppercase; margin-bottom:10px}
+
+#place{margin-bottom:80px}
+.gal{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.gal figure{margin:0; position:relative; border-radius:18px; overflow:hidden; background:var(--bg2); aspect-ratio:4/3}
+.gal figure:first-child{grid-column:span 2; grid-row:span 2; aspect-ratio:auto; min-height:300px}
+.gal img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .5s}
+.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute; left:0; right:0; bottom:0; padding:28px 16px 12px; font:600 14px var(--body); background:linear-gradient(transparent,rgba(7,24,43,.85))}
+
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; list-style:none; padding:0; margin:0 0 80px}
+.steps li{background:var(--bg2); border:1px solid var(--line); border-radius:18px; padding:24px}
+.steps span{font:900 40px var(--disp); color:var(--sun); display:block; line-height:1; margin-bottom:14px}
+.steps strong{display:block; font:700 14px var(--disp); margin-bottom:8px}
+.steps p{margin:0; color:var(--mute); font-size:16px}
+
+#form{scroll-margin-top:20px; margin-bottom:90px}
+.panel{background:var(--paper); color:var(--ink); border-radius:26px; padding:clamp(22px,4vw,44px); box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.panel h2{margin-bottom:8px}
+.panel .lead{margin:0 0 26px; color:#4a5d70}
+form{display:grid; grid-template-columns:1fr 1fr; gap:18px 20px}
+.full{grid-column:1/-1}
+label{display:block; font:700 13px var(--body); letter-spacing:.06em; text-transform:uppercase; margin-bottom:7px}
+label small{font-weight:600; text-transform:none; letter-spacing:0; color:#6b7c8d}
+input,select,textarea{width:100%; font:600 17px var(--body); color:var(--ink); background:#fff; border:2px solid #c9d3dc; border-radius:12px; padding:13px 15px}
+input:focus,select:focus,textarea:focus{border-color:var(--sun)}
+textarea{min-height:110px; resize:vertical}
+.chk{display:flex; gap:12px; align-items:flex-start; text-transform:none; letter-spacing:0; font-weight:600; font-size:15px; cursor:pointer}
+.chk input{width:22px; height:22px; flex:none; margin:2px 0 0; accent-color:var(--sun)}
+.hint{margin:8px 0 0; font-size:14px; color:#4a5d70}
+[hidden]{display:none!important}
+.tgcard{display:flex; gap:14px; align-items:center; margin-top:12px; padding:12px 14px; border:2px dashed #c9d3dc; border-radius:14px; background:#fff}
+.tgcard.ok{border:2px solid #0a8f6a; background:#eefaf5}
+.av{width:60px; height:60px; border-radius:50%; overflow:hidden; flex:none; background:#dfe7ee; display:grid; place-items:center; font:700 24px var(--disp); color:#4a5d70}
+.av img{width:100%; height:100%; object-fit:cover}
+.tgcard b{display:block; font-size:18px; line-height:1.25; word-break:break-word}
+.tgcard small{display:block; color:#4a5d70; font-size:14px}
+.prog{height:10px; border-radius:99px; background:#dfe7ee; overflow:hidden}
+.prog i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--cyan),var(--sun)); border-radius:99px; transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.prog.done100 i{background:#0a8f6a}
+.dayhint{margin:8px 0 0; font-weight:700; font-size:15px; color:#0a8f6a}
+.dayhint.err{color:#c4182f}
+.stat{display:inline-flex; align-items:center; gap:8px; font:600 13px var(--body); color:var(--txt); border:1.5px solid var(--line); background:rgba(13,39,66,.7); padding:6px 12px; border-radius:99px; margin-right:10px}
+.stat i{width:9px; height:9px; border-radius:50%; background:#8a9bab; flex:none}
+.stat.ok i{background:#2ee59d; box-shadow:0 0 0 0 rgba(46,229,157,.6); animation:pulse 2s infinite}
+.stat.warn i{background:var(--sun)}
+.stat.down i{background:#ff4d5e}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(46,229,157,0)}100%{box-shadow:0 0 0 0 rgba(46,229,157,0)}}
+.hdr-r{display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:8px 0}
+.speed{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.spdbtn{font:700 13px var(--body); border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:10px; padding:8px 14px; cursor:pointer}
+.spdbtn[disabled]{opacity:.6; cursor:wait}
+.tgbtns{display:flex; gap:8px; margin-top:8px; flex-wrap:wrap}
+.tgbtns button{font:700 13px var(--body); border:2px solid var(--ink); background:#fff; color:var(--ink); border-radius:10px; padding:6px 12px; cursor:pointer}
+.tgbtns button.y{background:var(--sun)}
+.tgcard.ok .tgbtns{display:none}
+.hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden}
+.actions{display:flex; align-items:center; gap:20px; flex-wrap:wrap}
+.btn[disabled]{background:#aeb8c2; box-shadow:0 0 0 #000; transform:translateY(8px); cursor:wait}
+#status{margin:0; font-weight:700; min-height:1.5em}
+#status.err{color:#c4182f}
+.done{display:none}
+.done h3{font:900 clamp(22px,3.5vw,32px)/1.2 var(--disp); margin:0 0 12px; color:#0a8f6a}
+.sent .done{display:block}
+.sent form,.sent .lead,.sent .ft{display:none}
+footer{text-align:center; padding:0 16px 40px; color:var(--mute); font-size:14px}
+#sky{position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none}
+.wrap,footer{position:relative; z-index:1}
+#bar{position:fixed; top:0; left:0; height:3px; width:100%; background:linear-gradient(90deg,var(--cyan),var(--sun)); transform-origin:0 50%; transform:scaleX(0); z-index:60}
+.hero h1 .ln{display:block; overflow:hidden; padding-bottom:.06em}
+.hero h1 .ln>span{display:block; animation:rise .95s cubic-bezier(.2,.8,.2,1) backwards}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.18s}
+@keyframes rise{from{transform:translateY(112%)}}
+@keyframes fade{from{opacity:0; transform:translateY(16px)}}
+.hero p{animation:fade .8s .55s backwards}
+.btn{position:relative; overflow:hidden}
+.btn::after{content:""; position:absolute; inset:0; background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%); transform:translateX(-120%)}
+.btn:hover::after{transform:translateX(120%); transition:transform .7s}
+.hero .btn{animation:fade .8s .75s backwards, glow 2.6s 1.7s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 16px rgba(255,138,61,.75))}}
+.star{transition:transform .2s ease-out}
+.star .ring{position:absolute; inset:-6%; border:1px dashed rgba(92,225,230,.55); border-radius:50%; animation:spin 30s linear infinite}
+.star .ring i{position:absolute; top:-5px; left:50%; width:10px; height:10px; margin-left:-5px; border-radius:50%; background:var(--cyan); box-shadow:0 0 14px var(--cyan)}
+.star .ring.r2{inset:-24%; border-color:rgba(255,138,61,.35); animation-duration:46s; animation-direction:reverse}
+.star .ring.r2 i{background:var(--sun); box-shadow:0 0 14px var(--sun)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.star svg{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px) rotate(5deg)}}
+.ticker{overflow:hidden; border-block:1px solid var(--line); margin:0 -20px 80px; background:rgba(13,39,66,.65); transform:rotate(-1.2deg)}
+.ticker div{display:flex; width:max-content; animation:tick 30s linear infinite}
+.ticker span{font:700 14px var(--disp); letter-spacing:.14em; padding:15px 0; white-space:nowrap; color:var(--cyan)}
+.ticker b{color:var(--sun); margin:0 24px; font-weight:400}
+@keyframes tick{to{transform:translateX(-50%)}}
+.js .rv{opacity:0; transform:translateY(36px) scale(.97); transition:opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1; transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}.js .rv{opacity:1!important; transform:none!important}}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr; padding-top:8px}
+  .star{order:-1; width:150px; justify-self:start}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal figure:first-child{grid-column:span 2; grid-row:auto; aspect-ratio:4/3; min-height:0}
+  .steps{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+}
+</style>
+<script>document.documentElement.className="js"</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><div id="bar"></div>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z"/></svg>СИРИУС ВПН</a>
+    <div class="hdr-r"><span id="statbox"></span><span class="tag">Медиасмена · Сириус.Приморье</span></div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1><span class="ln"><span>Заявки на</span></span><em class="ln"><span>Сириус ВПН</span></em></h1>
+      <p>ВПН для участников <b>медиасмены РЦ «Сириус.Приморье»</b>. Заполни форму — мы получим заявку и свяжемся с тобой.</p>
+      <a class="btn" href="#form">Оставить заявку</a>
+    </div>
+    <div class="star" role="img" aria-label="Звезда Сириус">
+      <div class="ring" aria-hidden="true"><i></i></div><div class="ring r2" aria-hidden="true"><i></i></div>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs><path d="M50 0 61 39 100 50 61 61 50 100 39 61 0 50 39 39Z"/></svg>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div><span>СИРИУС ВПН<b>✦</b>МЕДИАСМЕНА<b>✦</b>СИРИУС.ПРИМОРЬЕ<b>✦</b>ОСТАВЬ ЗАЯВКУ<b>✦</b>СИРИУС ВПН<b>✦</b>МЕДИАСМЕНА<b>✦</b>СИРИУС.ПРИМОРЬЕ<b>✦</b>ОСТАВЬ ЗАЯВКУ<b>✦</b></span><span>СИРИУС ВПН<b>✦</b>МЕДИАСМЕНА<b>✦</b>СИРИУС.ПРИМОРЬЕ<b>✦</b>ОСТАВЬ ЗАЯВКУ<b>✦</b>СИРИУС ВПН<b>✦</b>МЕДИАСМЕНА<b>✦</b>СИРИУС.ПРИМОРЬЕ<b>✦</b>ОСТАВЬ ЗАЯВКУ<b>✦</b></span></div></div>
+
+  <section id="place" aria-labelledby="pl">
+    <h2 id="pl" class="rv"><small>Где мы</small>Сириус.Приморье</h2>
+    <div class="gal" id="gal">
+      <figure class="rv"><img src="photos/1.jpg" alt="Сириус.Приморье, фото 1" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      <figure class="rv"><img src="photos/2.jpg" alt="Сириус.Приморье, фото 2" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      <figure class="rv"><img src="photos/3.jpg" alt="Сириус.Приморье, фото 3" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      <figure class="rv"><img src="photos/4.jpg" alt="Сириус.Приморье, фото 4" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+      <figure class="rv"><img src="photos/5.jpg" alt="Сириус.Приморье, фото 5" loading="lazy" onerror="this.closest('figure').remove()"></figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="how">
+    <h2 id="how" class="rv"><small>Всё просто</small>Как это работает</h2>
+    <ol class="steps">
+      <li class="rv"><span>1</span><strong>Заполни форму</strong><p>Имя, контакт, смена и устройство — больше ничего не нужно.</p></li>
+      <li class="rv"><span>2</span><strong>Жди ответа</strong><p>Мы увидим заявку и напишем тебе по указанному контакту.</p></li>
+      <li class="rv"><span>3</span><strong>Подключайся</strong><p>Получишь доступ и инструкцию для своего устройства.</p></li>
+    </ol>
+  </section>
+
+  <section id="form">
+    <div class="panel rv" id="panel">
+      <h2 class="ft rv">Твоя заявка</h2>
+      <p class="lead">Поля со звёздочкой обязательны. Контакт нужен, чтобы мы могли тебе ответить.</p>
+      <form id="f" novalidate>
+        <div>
+          <label for="name">Имя *</label>
+          <input id="name" name="Имя" autocomplete="name" placeholder="Как к тебе обращаться" required>
+        </div>
+        <div>
+          <label for="via">Где тебе написать *</label>
+          <select id="via" name="Мессенджер"><option>Telegram</option><option>MAX</option></select>
+        </div>
+        <div class="full">
+          <label for="contact" id="clabel">Твой Telegram *</label>
+          <input id="contact" name="Контакт" autocomplete="off" placeholder="@username" required>
+          <p class="hint" id="hint"></p>
+          <div class="tgcard" id="tgcard" hidden>
+            <div class="av" id="tgav"></div>
+            <div><b id="tgname"></b><small id="tgun"></small><small id="tgq">Это твой аккаунт?</small>
+              <div class="tgbtns"><button type="button" class="y" id="tgyes">Да, это я</button><button type="button" id="tgno">Нет</button></div></div>
+          </div>
+        </div>
+        <div class="full" id="srchbox" hidden>
+          <label class="chk"><input type="checkbox" name="srch"><span>Поиск по номеру телефона у меня открыт (в настройках приватности MAX)</span></label>
+        </div>
+        <div>
+          <label for="d1">Был(а) на смене с *</label>
+          <input id="d1" name="С" type="date" required>
+        </div>
+        <div>
+          <label for="d2">по *</label>
+          <input id="d2" name="По" type="date" required>
+        </div>
+        <div class="full"><p class="dayhint" id="dayhint" hidden></p></div>
+        <div>
+          <label for="device">Устройство</label>
+          <select id="device" name="Устройство">
+            <option>Windows</option><option>Android</option><option>iPhone / iPad</option>
+            <option>Mac</option><option>Несколько устройств</option>
+          </select>
+        </div>
+        <div class="full" id="devbox" hidden>
+          <div class="tgcard" id="devcard">
+            <div class="av" id="devico">?</div>
+            <div><b id="devname"></b><small id="devnet"></small><small id="devvpn"></small><small id="devq">Подходит?</small>
+              <div class="tgbtns"><button type="button" class="y" id="devyes">Да, верно</button><button type="button" id="devno">Нет, выберу сам</button></div></div>
+          </div>
+        </div>
+        <div>
+          <label for="need">Что тебе нужно</label>
+          <select id="need" name="Что нужно">
+            <option>Ключ от ВПН</option><option>Ссылка на прокси</option><option>Не знаю, подскажите</option>
+          </select>
+        </div>
+        <div class="full"><p class="hint" id="devhint"></p></div>
+        <div class="full speed"><button type="button" class="spdbtn" id="spdgo">⚡ Проверить скорость интернета</button><span class="hint" id="spdout"></span></div>
+        <div>
+          <label for="cnt">Сколько устройств нужно</label>
+          <select id="cnt" name="Сколько устройств">
+            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+          </select>
+        </div>
+        <div>
+          <label for="src">Как узнал(а) о нас</label>
+          <select id="src" name="Как узнал(а) о нас">
+            <option>Друзья</option><option>Вожатые</option><option>Чат смены</option><option>Другое</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="msg">Комментарий <small>(необязательно)</small></label>
+          <textarea id="msg" name="Комментарий" placeholder="Что-то, что нам нужно знать"></textarea>
+        </div>
+        <div class="full">
+          <label for="ph">Фото <small>(необязательно, до 3 штук, например со смены)</small></label>
+          <input id="ph" name="ph" type="file" accept="image/*" multiple>
+          <p class="hint" id="phhint"></p>
+        </div>
+        <div class="full">
+          <label class="chk"><input type="checkbox" name="consent"><span>Согласен(на) на обработку моих данных (имя, контакт, даты смены) только для связи по этой заявке *</span></label>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Не заполняй<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="full">
+          <div class="prog" id="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+          <p class="hint" id="proghint"></p>
+        </div>
+        <div class="full actions">
+          <button class="btn" id="send" type="submit">Отправить заявку</button>
+          <p id="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="done" tabindex="-1" id="done">
+        <h3>Заявка отправлена!</h3>
+        <p>Спасибо! Мы получили твою заявку и свяжемся с тобой по указанному контакту.</p>
+        <button class="btn" type="button" id="again">Оставить ещё одну</button>
+      </div>
+    </div>
+  </section>
+</div>
+<footer>© Сириус ВПН</footer>
+
+<script>
+/* Почта-псевдоним FormSubmit (заявки приходят на твою почту) */
+const EMAIL = "e862f990613c1420d74ec54bccc23c51";
+/* Необязательно: адрес воркера, чтобы показывать ещё и имя из Telegram (см. tg-lookup-worker.js). Пусто = только аватарка. */
+const TG_LOOKUP = "";
+
+/* Если фото не положили — скрываем секцию целиком */
+window.addEventListener("load", () => {
+  if (!document.querySelector("#gal figure")) document.getElementById("place").style.display = "none";
+});
+
+/* ===== Анимации ===== */
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* Звёздное небо + падающие звёзды */
+(function(){
+  const c = document.getElementById("sky"), x = c.getContext("2d");
+  const D = Math.min(devicePixelRatio || 1, 2);
+  let W, H, S = [], sh = null, sy = scrollY;
+  function size(){
+    W = c.width = innerWidth * D; H = c.height = innerHeight * D;
+    S = Array.from({length: Math.round(innerWidth * innerHeight / 9000)}, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 1.4 + .5) * D,
+      p: Math.random() * 6.28, s: Math.random() * .02 + .005, z: Math.random() * .6 + .2
+    }));
+  }
+  size(); addEventListener("resize", size);
+  addEventListener("scroll", () => { sy = scrollY; }, {passive: true});
+  function frame(){
+    x.clearRect(0, 0, W, H);
+    for (const s of S) {
+      s.p += s.s;
+      let y = (s.y - sy * s.z * D * .25) % H; if (y < 0) y += H;
+      x.globalAlpha = .3 + .7 * Math.abs(Math.sin(s.p));
+      x.fillStyle = s.r > 1.5 * D ? "#ffd9a8" : "#cfeaff";
+      x.fillRect(s.x, y, s.r, s.r);
+    }
+    if (!sh && !still && Math.random() < .004)
+      sh = {x: Math.random() * W * .8 + W * .2, y: Math.random() * H * .4, vx: -(8 + Math.random() * 6) * D, vy: (4 + Math.random() * 3) * D, l: 1};
+    if (sh) {
+      x.globalAlpha = sh.l;
+      const tx = sh.x - sh.vx * 8, ty = sh.y - sh.vy * 8, g = x.createLinearGradient(sh.x, sh.y, tx, ty);
+      g.addColorStop(0, "#fff"); g.addColorStop(1, "rgba(92,225,230,0)");
+      x.strokeStyle = g; x.lineWidth = 2 * D; x.beginPath(); x.moveTo(sh.x, sh.y); x.lineTo(tx, ty); x.stroke();
+      sh.x += sh.vx; sh.y += sh.vy; sh.l -= .014; if (sh.l <= 0) sh = null;
+    }
+    x.globalAlpha = 1;
+    if (!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* Полоса прокрутки */
+(function(){
+  const bar = document.getElementById("bar");
+  function upd(){ const m = document.documentElement.scrollHeight - innerHeight; bar.style.transform = "scaleX(" + (m > 0 ? scrollY / m : 0) + ")"; }
+  addEventListener("scroll", upd, {passive: true}); upd();
+})();
+
+/* Появление блоков при прокрутке */
+(function(){
+  const els = document.querySelectorAll(".rv");
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold: .12}) : null;
+  els.forEach(el => {
+    const i = [...el.parentNode.children].indexOf(el);
+    el.style.setProperty("--d", Math.min(i, 5) * .1 + "s");
+    io ? io.observe(el) : el.classList.add("in");
+  });
+})();
+
+/* Наклон звезды за мышкой */
+(function(){
+  const st = document.querySelector(".star");
+  if (still || !matchMedia("(hover:hover)").matches) return;
+  addEventListener("mousemove", e => {
+    st.style.transform = "perspective(700px) rotateX(" + ((e.clientY / innerHeight - .5) * -14) + "deg) rotateY(" + ((e.clientX / innerWidth - .5) * 18) + "deg)";
+  });
+})();
+
+/* Салют из звёзд после отправки */
+function burst(){
+  if (still) return;
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80";
+  document.body.appendChild(c);
+  const D = devicePixelRatio || 1, w = c.width = innerWidth * D, h = c.height = innerHeight * D, x = c.getContext("2d");
+  const cols = ["#ff8a3d", "#5ce1e6", "#ffd9a8", "#ffffff"];
+  const P = Array.from({length: 90}, () => ({x: w / 2, y: h * .55, vx: (Math.random() - .5) * 16 * D, vy: (-Math.random() * 16 - 4) * D,
+    r: (Math.random() * 7 + 4) * D, a: Math.random() * 6.28, va: (Math.random() - .5) * .4, c: cols[Math.random() * 4 | 0], l: 1}));
+  (function f(){
+    x.clearRect(0, 0, w, h); let alive = 0;
+    for (const p of P) {
+      p.x += p.vx; p.y += p.vy; p.vy += .45 * D; p.a += p.va; p.l -= .008;
+      if (p.l <= 0) continue; alive++;
+      x.save(); x.globalAlpha = p.l; x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.beginPath();
+      for (let i = 0; i < 8; i++) { const r = i % 2 ? p.r * .35 : p.r, a = i * Math.PI / 4; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      x.closePath(); x.fill(); x.restore();
+    }
+    alive ? requestAnimationFrame(f) : c.remove();
+  })();
+}
+
+const form = document.getElementById("f");
+const statusEl = document.getElementById("status");
+const sendBtn = document.getElementById("send");
+const panel = document.getElementById("panel");
+
+function setStatus(t, err){ statusEl.textContent = t; statusEl.className = err ? "err" : ""; }
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  const fail = (m, el) => { setStatus(m, true); el.focus(); };
+  const isMax = data["Мессенджер"] === "MAX";
+  if (!data["Имя"].trim()) return fail("Напиши, как к тебе обращаться.", form.elements["Имя"]);
+
+  let c = data["Контакт"].trim();
+  if (isMax) {
+    let d = c.replace(/\D/g, "");
+    if (d.length < 10) return fail("Укажи номер, к которому привязан MAX, например +7 900 000-00-00.", form.elements["Контакт"]);
+    if (d.length === 11 && d[0] === "8") d = "7" + d.slice(1);
+    c = "+" + d;
+    if (!form.elements["srch"].checked) return fail("Подтверди, что поиск по номеру телефона у тебя открыт, иначе мы тебя не найдём.", form.elements["srch"]);
+    data["Поиск по номеру открыт"] = "да";
+  } else {
+    c = c.replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, "");
+    if (!/^[A-Za-z0-9_]{4,32}$/.test(c)) return fail("Укажи свой Telegram в виде @username.", form.elements["Контакт"]);
+    data["Ссылка для ответа"] = "https://t.me/" + c;
+    data["Аккаунт подтверждён"] = (tg.ok && tg.u === c) ? "да (нажал «Да, это я»)" : "нет";
+    if (tg.name && tg.u === c) data["Имя в Telegram"] = tg.name;
+    c = "@" + c;
+  }
+  data["Контакт"] = c;
+
+  if (!data["С"] || !data["По"]) return fail("Укажи, с какого по какое число ты был(а) на смене.", form.elements[data["С"] ? "По" : "С"]);
+  if (data["По"] < data["С"]) return fail("Дата «по» не может быть раньше даты «с».", form.elements["По"]);
+  if (!form.elements["consent"].checked) return fail("Поставь галочку согласия на обработку данных.", form.elements["consent"]);
+
+  const fmt = s => s.split("-").reverse().join(".");
+  data["С"] = fmt(data["С"]); data["По"] = fmt(data["По"]);
+  if (data.website) { showDone(); return; }
+  delete data.website; delete data.srch; delete data.consent; delete data.ph;
+
+  sendBtn.disabled = true;
+  setStatus("Отправляем…", false);
+  try {
+    const files = [...document.getElementById("ph").files].slice(0, 3);
+    if (files.length) {
+      setStatus("Готовим фото…", false);
+      const shr = await Promise.all(files.map(shrink));
+      setStatus("Отправляем…", false);
+      await sendWithFiles({...data, _subject: "Новая заявка на Сириус ВПН", _template: "table", _captcha: "false"}, shr);
+      showDone(); burst(); return;
+    }
+    const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(EMAIL), {
+      method: "POST",
+      headers: {"Content-Type":"application/json", "Accept":"application/json"},
+      body: JSON.stringify({...data, _subject:"Новая заявка на Сириус ВПН", _template:"table", _captcha:"false"})
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || out.success === "false") throw new Error(out.message || "error");
+    showDone(); burst();
+  } catch (err) {
+    if (err.photo) setStatus(err.message, true);
+    else if (err instanceof TypeError) setStatus("Запрос не дошёл до сервиса. Отключи блокировщик рекламы или VPN и попробуй ещё раз.", true);
+    else setStatus("Сервис ответил: " + err.message, true);
+  } finally { sendBtn.disabled = false; }
+});
+
+const via = document.getElementById("via");
+const cInput = document.getElementById("contact");
+function upd(){
+  const max = via.value === "MAX";
+  document.getElementById("clabel").textContent = max ? "Номер телефона в MAX *" : "Твой Telegram *";
+  cInput.placeholder = max ? "+7 900 000-00-00" : "@username";
+  cInput.type = max ? "tel" : "text";
+  document.getElementById("srchbox").hidden = !max;
+  document.getElementById("hint").textContent = max
+    ? "Укажи номер, к которому привязан MAX. В настройках приватности должен быть разрешён поиск по номеру телефона, иначе мы тебя не найдём."
+    : "Напиши свой @username (он виден в настройках Telegram). Без него мы не сможем тебе ответить.";
+}
+via.addEventListener("change", () => { upd(); tgHide(); });
+upd();
+
+/* ===== Проверка Telegram-аккаунта: аватарка и имя ===== */
+const tg = {u: "", name: "", ok: false, seq: 0, timer: 0};
+const tgCard = document.getElementById("tgcard");
+function tgHide(){ tgCard.hidden = true; tgCard.classList.remove("ok"); tg.u = ""; tg.name = ""; tg.ok = false; tg.seq++; clearTimeout(tg.timer); }
+function tgClean(v){ return v.trim().replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, ""); }
+async function tgLookup(u){
+  const my = ++tg.seq; tg.u = u; tg.name = ""; tg.ok = false;
+  let name = "", photo = "", missing = false;
+  if (TG_LOOKUP) {
+    try {
+      const j = await (await fetch(TG_LOOKUP + "?u=" + encodeURIComponent(u))).json();
+      if (j.ok && j.found) { name = j.name; photo = j.photo; } else if (j.ok) missing = true;
+    } catch (e) {}
+  }
+  if (my !== tg.seq) return;
+  tg.name = name;
+  const show = img => {
+    if (my !== tg.seq) return;
+    const av = document.getElementById("tgav"); av.textContent = "";
+    if (img) av.appendChild(img); else av.textContent = (name || u)[0].toUpperCase();
+    document.getElementById("tgname").textContent = name || "@" + u;
+    document.getElementById("tgun").textContent = name ? "@" + u : (missing ? "Такого аккаунта не нашли" : (img ? "" : "Фото не нашли, оно может быть скрыто"));
+    document.getElementById("tgq").textContent = "Это твой аккаунт?";
+    tgCard.classList.remove("ok"); tgCard.hidden = false;
+  };
+  if (missing) return show(null);
+  const im = new Image(); im.alt = ""; im.referrerPolicy = "no-referrer";
+  im.onload = () => show(im); im.onerror = () => show(null);
+  im.src = photo || "https://unavatar.io/telegram/" + encodeURIComponent(u) + "?fallback=false";
+}
+cInput.addEventListener("input", () => {
+  if (via.value !== "Telegram") return;
+  clearTimeout(tg.timer);
+  const u = tgClean(cInput.value);
+  if (u !== tg.u) { tgCard.hidden = true; tg.ok = false; }
+  if (!/^[A-Za-z0-9_]{4,32}$/.test(u)) { tg.seq++; return; }
+  tg.timer = setTimeout(() => tgLookup(u), 700);
+});
+document.getElementById("tgyes").addEventListener("click", () => {
+  tg.ok = true; tgCard.classList.add("ok"); document.getElementById("tgq").textContent = "Аккаунт подтверждён ✓";
+});
+document.getElementById("tgno").addEventListener("click", () => { tgHide(); cInput.value = ""; cInput.focus(); });
+
+
+/* ===== Автоопределение устройства и «что видит сайт» (без сервера, всё в браузере) ===== */
+(function(){
+  const ua = navigator.userAgent, sel = document.getElementById("device");
+  let os = "", opt = "", ico = "💻";
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) { os = "iPhone / iPad"; opt = "iPhone / iPad"; ico = "📱"; }
+  else if (/Android/.test(ua)) { os = "Android"; opt = "Android"; ico = "🤖"; }
+  else if (/Windows/.test(ua)) { os = "Windows"; opt = "Windows"; ico = "🪟"; }
+  else if (/Mac OS X|Macintosh/.test(ua)) { os = "Mac"; opt = "Mac"; ico = "🍎"; }
+  if (!opt) return;
+  const br = /Edg\//.test(ua) ? "Edge" : /OPR\//.test(ua) ? "Opera" : /YaBrowser/.test(ua) ? "Яндекс Браузер" : /Firefox\//.test(ua) ? "Firefox" : /Chrome\//.test(ua) ? "Chrome" : /Safari\//.test(ua) ? "Safari" : "";
+  const box = document.getElementById("devbox"), card = document.getElementById("devcard");
+  document.getElementById("devico").textContent = ico;
+  document.getElementById("devname").textContent = "Похоже, у тебя " + os + (br ? " · " + br : "");
+  box.hidden = false;
+  sel.value = opt;
+  document.getElementById("devyes").addEventListener("click", () => {
+    card.classList.add("ok"); document.getElementById("devq").textContent = "Устройство выбрано ✓";
+  });
+  document.getElementById("devno").addEventListener("click", () => { box.hidden = true; sel.focus(); });
+  sel.addEventListener("change", () => { card.classList.remove("ok"); document.getElementById("devq").textContent = "Подходит?"; });
+  /* Откуда тебя видит интернет: заодно видно, включён ли ВПН */
+  const net = document.getElementById("devnet");
+  const ctl = new AbortController(); setTimeout(() => ctl.abort(), 4000);
+  fetch("https://ipwho.is/?fields=success,country,city,connection,timezone", {signal: ctl.signal})
+    .then(r => r.json()).then(j => {
+      if (!j.success) return;
+      const isp = j.connection && j.connection.isp ? j.connection.isp : "";
+      net.textContent = "Сайт видит тебя из: " + [j.city, j.country].filter(Boolean).join(", ") + (isp ? " · " + isp : "");
+      const mine = (Intl.DateTimeFormat().resolvedOptions().timeZone || ""), theirs = j.timezone && j.timezone.id;
+      if (mine && theirs) document.getElementById("devvpn").textContent = mine === theirs
+        ? "🔓 Похоже, ВПН сейчас выключен: адрес и часовой пояс совпадают."
+        : "🔒 Похоже, ВПН сейчас включён: адрес из другого часового пояса, чем у твоего устройства.";
+    }).catch(() => {});
+})();
+
+
+/* ===== Подсказка под устройство ===== */
+(function(){
+  const dev = document.getElementById("device"), need = document.getElementById("need"), out = document.getElementById("devhint");
+  const apps = {"Windows":"Hiddify или v2rayN", "Android":"Hiddify или v2rayNG", "iPhone / iPad":"Streisand или Happ", "Mac":"Hiddify или Streisand"};
+  function upd(){
+    const n = need.value, d = dev.value, a = apps[d];
+    if (/прокси/i.test(n)) out.textContent = "Прокси: просто нажми на нашу ссылку в Telegram, он сам предложит подключиться. Ничего ставить не нужно.";
+    else if (/Не знаю/i.test(n)) out.textContent = "Не переживай, напишем, что тебе подойдёт.";
+    else out.textContent = a ? "Для ключа на " + d + " обычно ставят " + a + ". Мы пришлём ключ и объясним, куда его вставить." : "Для нескольких устройств пришлём ключ и инструкцию на каждое.";
+  }
+  dev.addEventListener("change", upd); need.addEventListener("change", upd); upd();
+})();
+
+/* ===== Счётчик дней на смене ===== */
+(function(){
+  const a = document.getElementById("d1"), b = document.getElementById("d2"), o = document.getElementById("dayhint");
+  function plural(n){ const m = n % 100, k = n % 10; return m > 10 && m < 20 ? "дней" : k === 1 ? "день" : k > 1 && k < 5 ? "дня" : "дней"; }
+  function upd(){
+    if (a.value) b.min = a.value;
+    if (!a.value || !b.value) { o.hidden = true; return; }
+    const n = Math.round((new Date(b.value) - new Date(a.value)) / 864e5) + 1;
+    o.hidden = false;
+    if (n < 1) { o.className = "dayhint err"; o.textContent = "Дата «по» раньше даты «с», проверь."; }
+    else if (n > 60) { o.className = "dayhint err"; o.textContent = n + " " + plural(n) + ": точно так много? Проверь даты."; }
+    else { o.className = "dayhint"; o.textContent = "Ты был(а) на смене " + n + " " + plural(n) + " ✨"; }
+  }
+  a.addEventListener("input", upd); b.addEventListener("input", upd); upd();
+})();
+
+/* ===== Прогресс заполнения анкеты ===== */
+(function(){
+  const f = document.getElementById("f"), bar = document.getElementById("prog"), hint = document.getElementById("proghint");
+  function upd(){
+    const isMax = f.elements["Мессенджер"].value === "MAX", c = f.elements["Контакт"].value.trim();
+    const contactOk = isMax ? c.replace(/\D/g, "").length >= 10 : /^[A-Za-z0-9_]{4,32}$/.test(c.replace(/^https?:\/\/t\.me\//i, "").replace(/^@/, ""));
+    const d1 = f.elements["С"].value, d2 = f.elements["По"].value;
+    const steps = [["имя", !!f.elements["Имя"].value.trim()], ["контакт", contactOk], ["даты смены", !!d1 && !!d2 && d2 >= d1], ["согласие", f.elements["consent"].checked]];
+    const left = steps.filter(x => !x[1]).map(x => x[0]), pct = Math.round((steps.length - left.length) / steps.length * 100);
+    bar.firstElementChild.style.width = pct + "%"; bar.setAttribute("aria-valuenow", pct); bar.classList.toggle("done100", pct === 100);
+    hint.textContent = pct === 100 ? "Всё готово, можно отправлять 🚀" : "Заполнено " + pct + "%. Осталось: " + left.join(", ") + ".";
+  }
+  f.addEventListener("input", upd); f.addEventListener("change", upd);
+  document.getElementById("tgyes").addEventListener("click", upd);
+  upd();
+})();
+
+
+/* ===== Статус сервиса в шапке ===== */
+/* Данные кладёт в репозиторий GitHub Actions каждые ~10 минут (status.json). Ручное сообщение: notice.json */
+(async function(){
+  const box = document.getElementById("statbox");
+  const get = async f => { try { const r = await fetch(f + "?t=" + Date.now(), {cache: "no-store"}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
+  const [st, note] = await Promise.all([get("status.json"), get("notice.json")]);
+  const pills = [], add = (cls, text, tip) => pills.push({cls, text, tip});
+  if (note && (note.state === "warn" || note.state === "down") && note.message) add(note.state, note.message, "");
+  else if (st && st.checked) {
+    const age = (Date.now() - new Date(st.checked).getTime()) / 36e5;
+    if (age > 8) add("stale", "Статус давно не обновлялся", "Последняя проверка: " + new Date(st.checked).toLocaleString("ru-RU"));
+    else for (const [k, name] of [["vpn", "ВПН"], ["proxy", "Telegram-прокси"]]) {
+      const t = st[k]; if (!t) continue;
+      const part = t.total > 1 && t.n > 0 && t.n < t.total;
+      add(part ? "warn" : t.up ? "ok" : "down", name + (part ? ": частично" : t.up ? ": работает" : ": не отвечает"),
+        (t.total > 1 ? "Отвечают " + t.n + " из " + t.total + " входов. " : "") + "Изменение зафиксировано: " + new Date(st.changed || st.checked).toLocaleString("ru-RU"));
+    }
+  }
+  for (const p of pills) {
+    const el = document.createElement("span"); el.className = "stat " + p.cls; el.title = p.tip || "";
+    el.innerHTML = "<i></i>"; el.appendChild(document.createTextNode(p.text)); box.appendChild(el);
+  }
+})();
+
+/* ===== Проверка скорости интернета ===== */
+(function(){
+  const btn = document.getElementById("spdgo"), out = document.getElementById("spdout");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    btn.disabled = true; out.textContent = "Измеряем…";
+    try {
+      let best = 1e9;
+      for (let i = 0; i < 3; i++) { const t = performance.now(); await fetch("https://speed.cloudflare.com/__down?bytes=0&r=" + Math.random(), {cache: "no-store"}); best = Math.min(best, performance.now() - t); }
+      const t0 = performance.now(), r = await fetch("https://speed.cloudflare.com/__down?bytes=4000000&r=" + Math.random(), {cache: "no-store"});
+      const n = (await r.arrayBuffer()).byteLength, mbps = n * 8 / ((performance.now() - t0) / 1000) / 1e6;
+      out.textContent = "Скорость ≈ " + mbps.toFixed(1) + " Мбит/с, отклик " + Math.round(best) + " мс. " + (mbps < 5 ? "Медленно, ВПН может тормозить." : mbps < 25 ? "Нормально для чатов и видео." : "Отлично 🚀");
+    } catch (e) { out.textContent = "Не получилось измерить. Попробуй ещё раз позже."; }
+    btn.disabled = false;
+  });
+})();
+
+/* ===== Фото: сжатие и отправка ===== */
+const photoErr = m => Object.assign(new Error(m), {photo: true});
+document.getElementById("ph").addEventListener("change", e => {
+  const n = e.target.files.length;
+  document.getElementById("phhint").textContent = n > 3 ? "Выбрано " + n + ", отправим первые 3." : n ? "Выбрано: " + n + ". Перед отправкой сожмём." : "";
+});
+async function shrink(file){
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1280 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise(r => c.toBlob(r, "image/jpeg", .82));
+    return new File([blob], (file.name.replace(/\.[^.]+$/, "") || "photo") + ".jpg", {type: "image/jpeg"});
+  } catch (e) { throw photoErr("Не получилось прочитать фото «" + file.name + "». Выбери другое или отправь заявку без фото."); }
+}
+async function sendWithFiles(fields, files){
+  let dt;
+  try { dt = new DataTransfer(); files.forEach(f => dt.items.add(f)); }
+  catch (e) { throw photoErr("Этот браузер не умеет отправлять фото. Отправь заявку без них."); }
+  const name = "fs" + Date.now();
+  const ifr = document.createElement("iframe"); ifr.name = name; ifr.hidden = true; document.body.appendChild(ifr);
+  await new Promise(r => { ifr.addEventListener("load", r, {once: true}); setTimeout(r, 250); });
+  const f = document.createElement("form");
+  f.method = "POST"; f.enctype = "multipart/form-data"; f.target = name; f.hidden = true;
+  f.action = "https://formsubmit.co/" + encodeURIComponent(EMAIL);
+  for (const [k, v] of Object.entries(fields)) { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); }
+  const fi = document.createElement("input"); fi.type = "file"; fi.name = "Фото"; fi.multiple = true; fi.files = dt.files; f.appendChild(fi);
+  document.body.appendChild(f);
+  await new Promise((res, rej) => {
+    const t = setTimeout(() => rej(photoErr("Фото слишком долго отправляются. Попробуй ещё раз или отправь без них.")), 45000);
+    ifr.addEventListener("load", () => { clearTimeout(t); res(); }, {once: true});
+    f.submit();
+  }).finally(() => setTimeout(() => { ifr.remove(); f.remove(); }, 500));
+}
+
+function showDone(){
+  panel.classList.add("sent");
+  form.reset(); upd(); tgHide(); setStatus("", false);
+  document.getElementById("done").focus();
+}
+document.getElementById("again").addEventListener("click", () => {
+  panel.classList.remove("sent"); form.elements["Имя"].focus();
+});
+</script>
+</body>
+</html>
