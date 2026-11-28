@@ -2,24 +2,23 @@
 import json, os, socket, sys
 from datetime import datetime, timezone
 
-HOST = os.environ.get("HOST", "siriusmedia.duckdns.org")
-VPN_PORTS = [int(x) for x in os.environ.get("VPN_PORTS", "25668,25687,25702").split(",") if x]
-PROXY_PORT = int(os.environ.get("PROXY_PORT", "25086"))
+VPN_TARGETS = [("a2cf0at.se3.h1clayd.click", 443)]
+PROXY_TARGET = ("siriusmedia.duckdns.org", 25086)
 OUT = os.environ.get("OUT", "status.json")
 
-def alive(port):
+def alive(host, port):
     for _ in range(2):
         try:
-            with socket.create_connection((HOST, port), timeout=5):
+            with socket.create_connection((host, port), timeout=5):
                 return True
         except OSError:
             pass
     return False
 
-ok = [alive(p) for p in VPN_PORTS]
+ok = [alive(h, p) for h, p in VPN_TARGETS]
 new = {
     "vpn": {"up": any(ok), "n": sum(ok), "total": len(ok)},
-    "proxy": {"up": alive(PROXY_PORT)} if PROXY_PORT else None,
+    "proxy": {"up": alive(*PROXY_TARGET)} if PROXY_TARGET else None,
 }
 now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
