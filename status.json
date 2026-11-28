@@ -1,1 +1,12 @@
-{ "checked": null }
+{
+  "vpn": {
+    "up": false,
+    "n": 0,
+    "total": 3
+  },
+  "proxy": {
+    "up": true
+  },
+  "changed": "2026-11-28T08:22:50Z",
+  "checked": "2026-11-28T08:22:50Z"
+}
