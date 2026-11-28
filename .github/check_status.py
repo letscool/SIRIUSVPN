@@ -32,4 +32,14 @@ except Exception:
 same = old.get("vpn") == new["vpn"] and old.get("proxy") == new["proxy"]
 age_h = 1e9
 if old.get("checked"):
-    age_h =
+    t = datetime.strptime(old["checked"], "%Y-%m-%dT%H:%M:%SZ")
+    t = t.replace(tzinfo=timezone.utc)
+    age_h = (datetime.now(timezone.utc) - t).total_seconds() / 3600
+if same and age_h < 6:
+    print("без изменений")
+    sys.exit(0)
+
+new["changed"] = old.get("changed", now) if same else now
+new["checked"] = now
+json.dump(new, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+print("обновлено:", new)
