@@ -5,8 +5,8 @@
     "total": 1
   },
   "proxy": {
-    "up": true
+    "up": false
   },
-  "changed": "2026-11-28T19:28:07Z",
-  "checked": "2026-12-02T05:05:52Z"
+  "changed": "2026-12-02T11:59:42Z",
+  "checked": "2026-12-02T11:59:42Z"
 }
